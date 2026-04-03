@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f3f4f6; /* Tailwind gray-100 */
+  }
+}
+
+/* React Flow custom styles */
+.react-flow__node {
+  border-radius: 8px;
+}
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background-color: #3b82f6; /* blue-500 */
+  border: 2px solid white;
+}
+.react-flow__handle:hover {
+  background-color: #ef4444; /* red-500 */
+  transform: scale(1.5);
+  transition: transform 0.1s ease;
+}
+
+/* Printing Optimization */
+@media print {
+  /* Hide all UI chrome */
+  aside, 
+  header,
+  .react-flow__controls,
+  .react-flow__mini-map,
+  .react-flow__panel,
+  button {
+    display: none !important;
+  }
+
+  /* Force background to be white and remove grid dots */
+  html, body, #root, .react-flow {
+    background: white !important;
+    height: 100% !important;
+    width: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    overflow: visible !important;
+  }
+
+  .react-flow__background {
+    display: none !important;
+  }
+
+  /* Target React Flow Container */
+  .react-flow-visio-theme {
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+}
